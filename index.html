@@ -1,16 +1,15 @@
 
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050b10">
 <title>FF BLACK MARKET</title>
 <style>
 :root{
---bg:#050b10;--panel:#10232c;
---green:#39ff9c;--gold:#ffc857;
---muted:#8ba3ad;--line:#1e4650;
+--bg:#050b10;--panel:#10232c;--green:#39ff9c;
+--gold:#ffc857;--muted:#8ba3ad;--line:#1e4650;
 }
 *{box-sizing:border-box}
 body{
@@ -18,123 +17,131 @@ margin:0;background:radial-gradient(ellipse at top,#12434a,#03070b 65%);
 color:#e9fff8;font:15px system-ui;min-height:100vh
 }
 header{
-padding:15px;display:flex;justify-content:space-between;
+padding:14px;display:flex;justify-content:space-between;
 align-items:center;background:#050b10;border-bottom:1px solid var(--line);
 position:sticky;top:0;z-index:5
 }
-.brand{font-weight:900;letter-spacing:2px}
-.brand span{color:var(--green)}
+.brand{font-weight:900;letter-spacing:1px}
+.brand b{color:var(--green)}
 button{
 padding:11px 15px;border:1px solid var(--green);
-background:#123c32;color:white;border-radius:8px;
-font-weight:bold;cursor:pointer
+background:#102b24;color:white;border-radius:8px;
+font-weight:bold;cursor:pointer;margin:3px
 }
-.primary{background:var(--green);color:#04120c}
+.primary{background:var(--green);color:#03140c;border:0}
+.danger{background:#35131c;border-color:#ff5268}
 main{width:94%;max-width:1100px;margin:25px auto}
-.hero,.panel,.card{
+.hero,.panel,.card,.stat{
 background:linear-gradient(145deg,#10232c,#08131a);
-border:1px solid var(--line);border-radius:14px;padding:18px;
+border:1px solid var(--line);border-radius:13px;padding:17px;
 margin-bottom:15px
 }
-.hero h1{font-size:42px;margin:10px 0}
-.hero h1 span{color:var(--green)}
-.muted{color:var(--muted)}
-.grid{
-display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-gap:14px
-}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+.hero h1{font-size:clamp(32px,7vw,55px)}
+.hero span{color:var(--green)}
+.stats,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.stat strong{font-size:22px;color:var(--green);display:block}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
 .price{color:var(--gold);font-size:22px;font-weight:bold}
+.muted{color:var(--muted);font-size:13px}
 input,textarea,select{
-width:100%;padding:12px;margin:7px 0 13px;
-border:1px solid #29464e;border-radius:8px;
-background:#061017;color:white
+width:100%;padding:12px;margin:6px 0 14px;
+background:#061017;color:white;border:1px solid #29464e;
+border-radius:8px
 }
-label{color:var(--green);font-size:13px;font-weight:bold}
+label{color:var(--green);font-size:12px;font-weight:bold}
 .modal{
 position:fixed;inset:0;background:#000d;z-index:10;
 display:grid;place-items:center;padding:12px
 }
 .modalbox{
-width:min(560px,100%);max-height:90vh;overflow:auto;
+width:min(570px,100%);max-height:92vh;overflow:auto;
 background:#09151c;border:1px solid var(--green);
-border-radius:14px;padding:18px
+border-radius:15px;padding:18px
 }
 .hidden{display:none!important}
-.order{
-border:1px solid var(--line);padding:13px;
-border-radius:9px;margin:10px 0
-}
-.order img{max-width:100%;max-height:200px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
+.order{padding:13px;border:1px solid var(--line);border-radius:9px;margin:10px 0}
+.notice{padding:12px;background:#261f10;color:#ffe4a0;border-radius:9px}
 footer{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:600px){
+.stats{grid-template-columns:repeat(3,1fr)}
+.stat strong{font-size:16px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="brand">FF <span>BLACK MARKET</span></div>
-<button onclick="openAdmin()">ADMIN LOGIN</button>
+ <div class="brand">FF <b>BLACK MARKET</b></div>
+ <button onclick="openAdmin()">ADMIN LOGIN</button>
 </header>
 
 <main>
-<section class="hero">
-<p style="color:#39ff9c">● SECURE MANUAL ORDER SYSTEM</p>
-<h1>LEVEL UP YOUR<br><span>GAME.</span></h1>
-<p class="muted">Browse available Free Fire accounts and place your order.</p>
-<button class="primary" onclick="document.getElementById('listings').scrollIntoView()">EXPLORE ACCOUNTS</button>
-</section>
+ <section class="hero">
+  <h1>LEVEL UP YOUR<br><span>GAME.</span></h1>
+  <p>FF BLACK MARKET ACCOUNT STORE</p>
+  <button class="primary" onclick="document.getElementById('listings').scrollIntoView()">EXPLORE ACCOUNTS</button>
+ </section>
 
-<div class="grid">
-<div class="panel">AVAILABLE<br><h2 id="count">0</h2></div>
-<div class="panel">PAYMENT<br><h2>MANUAL</h2></div>
-<div class="panel">ORDERS<br><h2>24/7</h2></div>
-</div>
+ <div class="stats">
+  <div class="stat"><strong id="count">0</strong><small>AVAILABLE</small></div>
+  <div class="stat"><strong>24/7</strong><small>ORDERS</small></div>
+  <div class="stat"><strong>ADMIN</strong><small>VERIFICATION</small></div>
+ </div>
 
-<section id="listings">
-<h2>AVAILABLE ACCOUNTS</h2>
-<div id="products" class="grid">Loading...</div>
-</section>
+ <section id="listings">
+  <h2>AVAILABLE ACCOUNTS</h2>
+  <div id="products" class="grid">Loading...</div>
+ </section>
 
-<section class="panel">
-<h3>PAYMENT METHODS</h3>
-<div id="paymentInfo">Loading payment details...</div>
-</section>
+ <section class="panel">
+  <h3>PAYMENT METHODS</h3>
+  <div id="paymentInfo">Loading...</div>
+ </section>
+
+ <section class="panel">
+  <h3>CHECK YOUR ORDER</h3>
+  <label>ORDER ID</label>
+  <input id="checkId" placeholder="Enter your Order ID">
+  <button class="primary" onclick="checkOrder()">CHECK ORDER</button>
+  <div id="orderResult"></div>
+ </section>
 </main>
 
-<footer>FF BLACK MARKET · Secure Order System</footer>
+<footer>FF BLACK MARKET</footer>
 
 <div id="modal" class="modal hidden">
-<div class="modalbox">
-<div class="row" style="justify-content:space-between">
-<h3 id="modalTitle">Panel</h3>
-<button onclick="closeModal()">CLOSE</button>
-</div>
-<div id="modalBody"></div>
-</div>
+ <div class="modalbox">
+  <button onclick="closeModal()">CLOSE ✕</button>
+  <h3 id="modalTitle">Panel</h3>
+  <div id="modalBody"></div>
+ </div>
 </div>
 
 <script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {initializeApp} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
-getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+ getAuth,signInWithEmailAndPassword,onAuthStateChanged,
+ signOut,signInAnonymously
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
-getFirestore,collection,doc,getDoc,getDocs,addDoc,
-setDoc,updateDoc,deleteDoc,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+ getFirestore,collection,doc,getDoc,getDocs,addDoc,
+ setDoc,updateDoc,deleteDoc,query,orderBy,serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyBBI43-aATd3GH6nB1ztgm2y_HQIdsLhYs",
-authDomain:"free-fire-id-store-61f7f.firebaseapp.com",
-projectId:"free-fire-id-store-61f7f",
-storageBucket:"free-fire-id-store-61f7f.firebasestorage.app",
-messagingSenderId:"797677192050",
-appId:"1:797677192050:web:0586f231c24557be0713eb",
-measurementId:"G-M6ZRECGBNG"
+ apiKey:"AIzaSyBBI43-aATd3GH6nB1ztgm2y_HQIdsLhYs",
+ authDomain:"free-fire-id-store-61f7f.firebaseapp.com",
+ projectId:"free-fire-id-store-61f7f",
+ storageBucket:"free-fire-id-store-61f7f.firebasestorage.app",
+ messagingSenderId:"797677192050",
+ appId:"1:797677192050:web:0586f231c24557be0713eb",
+ measurementId:"G-M6ZRECGBNG"
 };
 
 const ADMIN_UID="OMgD3ngsE1TZjZSOLtC2YVz0iRr1";
@@ -143,322 +150,356 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
-let user=null,products=[];
+let user=null;
+let products=[];
 
 const $=id=>document.getElementById(id);
-
-onAuthStateChanged(auth,u=>user=u);
 
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
 "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 
-function show(title,html){
-$("modalTitle").textContent=title;
-$("modalBody").innerHTML=html;
-$("modal").classList.remove("hidden");
-}
+onAuthStateChanged(auth,async u=>{
+ if(!u){
+  try{await signInAnonymously(auth)}catch(e){
+   console.error(e);
+  }
+ }else{
+  user=u;
+ }
+});
 
+function show(title,body){
+ $("modalTitle").textContent=title;
+ $("modalBody").innerHTML=body;
+ $("modal").classList.remove("hidden");
+}
 window.closeModal=()=> $("modal").classList.add("hidden");
 
 window.openAdmin=()=>{
-if(user?.uid===ADMIN_UID){dashboard();return}
-show("ADMIN LOGIN",`
-<label>ADMIN EMAIL</label>
-<input id="email" type="email">
-<label>ADMIN PASSWORD</label>
-<input id="password" type="password">
-<button class="primary" onclick="login()">LOGIN</button>
-<p id="loginMsg"></p>`);
+ if(user?.uid===ADMIN_UID){dashboard();return}
+ show("ADMIN LOGIN",`
+ <label>EMAIL</label>
+ <input id="email" type="email">
+ <label>PASSWORD</label>
+ <input id="password" type="password">
+ <button class="primary" onclick="login()">LOGIN</button>
+ <p id="loginMsg"></p>
+ `);
 };
 
 window.login=async()=>{
-try{
-await signInWithEmailAndPassword(auth,$("email").value,$("password").value);
-if(auth.currentUser.uid!==ADMIN_UID){
-await signOut(auth);
-$("loginMsg").textContent="Not administrator";
-return;
-}
-dashboard();
-}catch(e){$("loginMsg").textContent="Login failed";}
+ try{
+  await signInWithEmailAndPassword(auth,$("email").value,$("password").value);
+  if(auth.currentUser.uid!==ADMIN_UID){
+   await signOut(auth);
+   $("loginMsg").textContent="Admin access denied";
+   return;
+  }
+  dashboard();
+ }catch(e){$("loginMsg").textContent="Login failed";}
 };
 
-function dashboard(){
-if(user?.uid!==ADMIN_UID)return;
-show("ADMIN CONTROL CENTER",`
-<div class="row">
-<button onclick="adminListings()">LISTINGS</button>
-<button onclick="adminPayments()">PAYMENT SETTINGS</button>
-<button onclick="adminOrders()">ORDERS</button>
-<button onclick="logout()">LOG OUT</button>
-</div>
-<div id="adminArea"></div>`);
+async function dashboard(){
+ if(user?.uid!==ADMIN_UID)return;
+ show("ADMIN CONTROL CENTER",`
+ <button onclick="adminListings()">LISTINGS</button>
+ <button onclick="adminPayments()">PAYMENT SETTINGS</button>
+ <button onclick="adminOrders()">ORDERS</button>
+ <button onclick="logout()">LOG OUT</button>
+ <div id="adminArea"></div>
+ `);
 }
 
 window.logout=async()=>{
-await signOut(auth);
-closeModal();
+ await signOut(auth);
+ closeModal();
 };
 
-window.adminListings=async()=>{
-$("adminArea").innerHTML=`
-<h3>ADD ACCOUNT</h3>
-<label>ACCOUNT TITLE</label>
-<input id="ptitle" placeholder="Account name">
+async function imageData(file){
+ if(!file||!file.type.startsWith("image/"))
+  throw Error("Select an image");
 
-<label>ACCOUNT TYPE</label>
-<select id="ptype">
-<option>Google</option>
-<option>Facebook</option>
-<option>Apple</option>
-<option>VK</option>
-<option>Other</option>
-</select>
+ const bmp=await createImageBitmap(file);
+ const scale=Math.min(1,900/Math.max(bmp.width,bmp.height));
+ const c=document.createElement("canvas");
+ c.width=Math.round(bmp.width*scale);
+ c.height=Math.round(bmp.height*scale);
+ c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+ bmp.close();
 
-<label>USERNAME / PUBLIC ACCOUNT ID</label>
-<input id="puser">
+ const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.65));
+ if(!blob||blob.size>700000)
+  throw Error("Image too large");
 
-<label>PRICE (PKR)</label>
-<input id="pprice" type="number">
-
-<label>ACCOUNT IMAGE FROM GALLERY</label>
-<input id="pimage" type="file" accept="image/*">
-
-<img id="preview" style="width:100%;max-height:160px;object-fit:contain">
-
-<label>DESCRIPTION</label>
-<textarea id="pdetails"></textarea>
-
-<label>DELIVERY INFORMATION</label>
-<textarea id="delivery" placeholder="Safe account transfer instructions"></textarea>
-
-<button class="primary" onclick="saveListing()">ADD LISTING</button>
-<hr>
-<h3>EXISTING LISTINGS</h3>
-<div id="listingRows">Loading...</div>`;
-
-$("pimage").onchange=()=>{
-const f=$("pimage").files[0];
-if(f)$("preview").src=URL.createObjectURL(f);
-};
-
-let s=await getDocs(collection(db,"products"));
-let out="";
-s.forEach(d=>{
-let p=d.data();
-out+=`<div class="order">
-${esc(p.title)} · Rs ${esc(p.price)}
-<button onclick="removeListing('${d.id}')">DELETE</button>
-</div>`;
-});
-$("listingRows").innerHTML=out||"No listings yet.";
-};
-
-async function fileData(file){
-return new Promise((resolve,reject)=>{
-const r=new FileReader();
-r.onload=()=>resolve(r.result);
-r.onerror=reject;
-r.readAsDataURL(file);
-});
+ return await new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=reject;
+  reader.readAsDataURL(blob);
+ });
 }
 
+window.adminListings=async()=>{
+ $("adminArea").innerHTML=`
+ <h3>ADD FREE FIRE ACCOUNT</h3>
+ <label>ACCOUNT NAME</label>
+ <input id="ptitle" placeholder="Account name">
+ <label>FREE FIRE UID</label>
+ <input id="puid" placeholder="UID">
+ <label>PRICE PKR</label>
+ <input id="pprice" type="number">
+ <label>LOGIN TYPE</label>
+ <select id="ptype">
+ <option>Google</option>
+ <option>Facebook</option>
+ <option>Apple</option>
+ <option>VK</option>
+ <option>Other</option>
+ </select>
+ <label>ACCOUNT PHOTO - MOBILE GALLERY</label>
+ <input id="pimage" type="file" accept="image/*">
+ <label>PUBLIC DESCRIPTION</label>
+ <textarea id="pdetails"></textarea>
+ <button class="primary" onclick="saveListing()">ADD ACCOUNT</button>
+ <hr><h3>EXISTING LISTINGS</h3>
+ <div id="listingRows">Loading...</div>
+ `;
+
+ const s=await getDocs(collection(db,"products"));
+ let out="";
+ s.forEach(d=>{
+  const p=d.data();
+  out+=`<div class="order">
+  ${esc(p.title)} · ${esc(p.uid)}
+  <button class="danger" onclick="removeListing('${d.id}')">DELETE</button>
+  </div>`;
+ });
+ $("listingRows").innerHTML=out||"No accounts";
+};
+
 window.saveListing=async()=>{
-try{
-const title=$("ptitle").value.trim();
-const price=Number($("pprice").value);
-const file=$("pimage").files[0];
+ try{
+  const title=$("ptitle").value.trim();
+  const uid=$("puid").value.trim();
+  const price=Number($("pprice").value);
+  const file=$("pimage").files[0];
 
-if(!title||price<1||!file)
-throw Error("Enter title, price and image.");
+  if(!title||!uid||price<1||!file)
+   throw Error("Fill all fields and select an image");
 
-if(file.size>400000)
-throw Error("Image must be under 400 KB.");
+  const imageUrl=await imageData(file);
 
-const image=await fileData(file);
+  await addDoc(collection(db,"products"),{
+   title,uid,price,
+   loginType:$("ptype").value,
+   imageUrl,
+   details:$("pdetails").value.trim(),
+   status:"available",
+   createdAt:serverTimestamp()
+  });
 
-await addDoc(collection(db,"products"),{
-title,
-price,
-loginType:$("ptype").value,
-username:$("puser").value.trim(),
-image,
-details:$("pdetails").value.trim(),
-delivery:$("delivery").value.trim(),
-status:"available",
-createdAt:serverTimestamp()
-});
-
-alert("Account added");
-adminListings();
-loadProducts();
-
-}catch(e){alert(e.message)}
+  alert("Account added");
+  adminListings();
+  loadProducts();
+ }catch(e){alert(e.message)}
 };
 
 window.removeListing=async id=>{
-if(confirm("Delete listing?")){
-await deleteDoc(doc(db,"products",id));
-adminListings();
-loadProducts();
-}
+ if(confirm("Delete account?")){
+  await deleteDoc(doc(db,"products",id));
+  adminListings();
+  loadProducts();
+ }
 };
 
 window.adminPayments=async()=>{
-const s=await getDoc(doc(db,"settings","payments"));
-const p=s.exists()?s.data():{};
-$("adminArea").innerHTML=`
-<h3>PAYMENT SETTINGS</h3>
-<label>JAZZCASH</label>
-<input id="jazz" value="${esc(p.jazz)}">
-<label>EASYPAISA</label>
-<input id="easy" value="${esc(p.easy)}">
-<label>RAAST ID</label>
-<input id="raast" value="${esc(p.raast)}">
-<label>ACCOUNT HOLDER</label>
-<input id="holder" value="${esc(p.holder)}">
-<button class="primary" onclick="savePayments()">SAVE</button>`;
+ const s=await getDoc(doc(db,"settings","payments"));
+ const p=s.exists()?s.data():{};
+
+ $("adminArea").innerHTML=`
+ <h3>PAYMENT SETTINGS</h3>
+ <label>JAZZCASH</label><input id="jazz" value="${esc(p.jazz)}">
+ <label>EASYPAISA</label><input id="easy" value="${esc(p.easy)}">
+ <label>RAAST ID</label><input id="raast" value="${esc(p.raast)}">
+ <label>ACCOUNT HOLDER</label><input id="holder" value="${esc(p.holder)}">
+ <button class="primary" onclick="savePayments()">SAVE</button>
+ `;
 };
 
 window.savePayments=async()=>{
-await setDoc(doc(db,"settings","payments"),{
-jazz:$("jazz").value.trim(),
-easy:$("easy").value.trim(),
-raast:$("raast").value.trim(),
-holder:$("holder").value.trim()
-});
-alert("Payment settings saved");
-loadPayments();
+ await setDoc(doc(db,"settings","payments"),{
+  jazz:$("jazz").value.trim(),
+  easy:$("easy").value.trim(),
+  raast:$("raast").value.trim(),
+  holder:$("holder").value.trim()
+ });
+ alert("Saved");
+ loadPayments();
 };
 
 window.adminOrders=async()=>{
-const s=await getDocs(collection(db,"orders"));
-let out="";
-s.forEach(d=>{
-const o=d.data();
-out+=`<div class="order">
-<b>${esc(o.productTitle)}</b>
-<p>Rs ${esc(o.price)}</p>
-<p>Transaction ID: ${esc(o.reference)}</p>
-<p>Status: ${esc(o.status)}</p>
-<div class="row">
-<button onclick="orderStatus('${d.id}','approved')">APPROVE</button>
-<button onclick="orderStatus('${d.id}','rejected')">REJECT</button>
-</div>
-</div>`;
-});
-$("adminArea").innerHTML=out||"No orders yet.";
+ const s=await getDocs(query(collection(db,"orders"),orderBy("createdAt","desc")));
+ let out="";
+
+ s.forEach(d=>{
+  const o=d.data();
+  out+=`
+  <div class="order">
+   <b>${esc(o.productTitle)}</b>
+   <p>Price: Rs ${esc(o.price)}</p>
+   <p>Transaction ID: ${esc(o.paymentReference)}</p>
+   <p>Status: ${esc(o.status)}</p>
+   <label>PRIVATE MESSAGE FOR BUYER</label>
+   <textarea id="msg_${d.id}">${esc(o.privateMessage||"")}</textarea>
+   <button class="primary" onclick="orderStatus('${d.id}','approved')">APPROVE</button>
+   <button class="danger" onclick="orderStatus('${d.id}','rejected')">REJECT</button>
+   <button onclick="savePrivate('${d.id}')">SAVE MESSAGE</button>
+  </div>`;
+ });
+
+ $("adminArea").innerHTML=out||"No orders";
+};
+
+window.savePrivate=async id=>{
+ const message=$("msg_"+id).value.trim();
+ await updateDoc(doc(db,"orders",id),{privateMessage:message});
+ alert("Private message saved");
 };
 
 window.orderStatus=async(id,status)=>{
-await updateDoc(doc(db,"orders",id),{
-status,reviewedAt:serverTimestamp()
-});
-adminOrders();
+ await updateDoc(doc(db,"orders",id),{
+  status,
+  reviewedAt:serverTimestamp()
+ });
+ adminOrders();
 };
 
 window.buy=id=>{
-const p=products.find(x=>x.id===id);
-if(!p)return;
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
 
-show("PLACE ORDER",`
-<h3>${esc(p.title)}</h3>
-<p>Price: Rs ${esc(p.price)}</p>
-<div id="buyPay" class="panel">Loading...</div>
+ show("PLACE ORDER",`
+ <h3>${esc(p.title)}</h3>
+ <p>UID: ${esc(p.uid)}</p>
+ <p>Price: Rs ${esc(p.price)}</p>
+ <div id="buyPay" class="notice">Loading payment details...</div>
+ <label>CONTACT NUMBER</label>
+ <input id="contact" placeholder="03XXXXXXXXX">
+ <label>TRANSACTION ID</label>
+ <input id="reference" placeholder="Enter transaction ID">
+ <button class="primary" onclick="submitOrder('${p.id}')">SUBMIT ORDER</button>
+ <p id="orderMsg"></p>
+ `);
 
-<label>YOUR CONTACT NUMBER</label>
-<input id="contact">
-
-<label>PAYMENT TRANSACTION ID</label>
-<input id="reference">
-
-<button class="primary" onclick="submitOrder('${p.id}')">SUBMIT ORDER</button>
-<p id="orderMsg"></p>`);
-
-getDoc(doc(db,"settings","payments")).then(s=>{
-const x=s.exists()?s.data():{};
-$("buyPay").innerHTML=[
-["JazzCash",x.jazz],
-["EasyPaisa",x.easy],
-["Raast ID",x.raast],
-["Account holder",x.holder]
-].filter(a=>a[1]).map(a=>
-`<p><b>${a[0]}:</b> ${esc(a[1])}</p>`
-).join("");
-});
+ getDoc(doc(db,"settings","payments")).then(s=>{
+  const x=s.exists()?s.data():{};
+  $("buyPay").innerHTML=[
+   ["JazzCash",x.jazz],["EasyPaisa",x.easy],
+   ["Raast ID",x.raast],["Account Holder",x.holder]
+  ].filter(a=>a[1]).map(a=>
+   `<p>${a[0]}: ${esc(a[1])}</p>`
+  ).join("")||"Payment details unavailable";
+ });
 };
 
 window.submitOrder=async id=>{
-try{
-const p=products.find(x=>x.id===id);
-const contact=$("contact").value.trim();
-const reference=$("reference").value.trim();
+ try{
+  const p=products.find(x=>x.id===id);
+  const contact=$("contact").value.trim();
+  const reference=$("reference").value.trim();
 
-if(!contact||!reference)
-throw Error("Contact and transaction ID required.");
+  if(!user||!contact||!reference)
+   throw Error("Enter contact and transaction ID");
 
-await addDoc(collection(db,"orders"),{
-productId:id,
-productTitle:p.title,
-price:p.price,
-contact,
-reference,
-status:"pending",
-createdAt:serverTimestamp()
-});
+  const r=await addDoc(collection(db,"orders"),{
+   buyerUid:user.uid,
+   productId:id,
+   productTitle:p.title,
+   price:p.price,
+   contact,
+   paymentReference:reference,
+   status:"pending",
+   privateMessage:"",
+   createdAt:serverTimestamp()
+  });
 
-$("orderMsg").textContent="Order submitted. Awaiting admin approval.";
+  $("orderMsg").innerHTML=
+   "Order submitted. Your Order ID: <b>"+esc(r.id)+"</b>";
 
-}catch(e){$("orderMsg").textContent=e.message}
+ }catch(e){$("orderMsg").textContent=e.message}
+};
+
+window.checkOrder=async()=>{
+ try{
+  const id=$("checkId").value.trim();
+  if(!id||!user)throw Error("Enter Order ID");
+
+  const s=await getDoc(doc(db,"orders",id));
+  if(!s.exists())throw Error("Order not found");
+
+  const o=s.data();
+  if(o.buyerUid!==user.uid)
+   throw Error("This order does not belong to this session");
+
+  $("orderResult").innerHTML=`
+  <div class="order">
+   <h3>${esc(o.productTitle)}</h3>
+   <p>Status: <b>${esc(o.status)}</b></p>
+   ${o.status==="approved"?
+    `<div class="notice">
+     <h3>ADMIN MESSAGE</h3>
+     ${esc(o.privateMessage||"Admin has not added a message yet")}
+    </div>`:""}
+  </div>`;
+ }catch(e){
+  $("orderResult").textContent=e.message;
+ }
 };
 
 async function loadProducts(){
-try{
-const s=await getDocs(collection(db,"products"));
-products=[];
-s.forEach(d=>{
-const p=d.data();
-if(p.status!=="sold")
-products.push({id:d.id,...p});
-});
+ try{
+  const s=await getDocs(collection(db,"products"));
+  products=[];
+  s.forEach(d=>{
+   const p=d.data();
+   if(p.status!=="sold")products.push({id:d.id,...p});
+  });
 
-$("count").textContent=products.length;
-
-$("products").innerHTML=products.map(p=>`
-<article class="card">
-${p.image?`<img src="${p.image}" alt="Account">`:""}
-<h3>${esc(p.title)}</h3>
-<p class="muted">${esc(p.loginType)} · ${esc(p.details)}</p>
-<p class="price">Rs ${esc(p.price)}</p>
-<button class="primary" onclick="buy('${p.id}')">BUY NOW</button>
-</article>
-`).join("")||"No accounts available.";
-
-}catch(e){
-$("products").textContent="Database unavailable. Check Firestore rules.";
-}
+  $("count").textContent=products.length;
+  $("products").innerHTML=products.map(p=>`
+   <article class="card">
+    <img src="${p.imageUrl}" alt="Free Fire account">
+    <h3>${esc(p.title)}</h3>
+    <p>UID: ${esc(p.uid)}</p>
+    <p class="muted">${esc(p.loginType)} · ${esc(p.details)}</p>
+    <div class="price">Rs ${esc(p.price)}</div>
+    <button class="primary" onclick="buy('${p.id}')">BUY NOW</button>
+   </article>
+  `).join("")||"No accounts available";
+ }catch(e){
+  $("products").textContent="Firestore unavailable";
+ }
 }
 
 async function loadPayments(){
-try{
-const s=await getDoc(doc(db,"settings","payments"));
-const p=s.exists()?s.data():{};
-$("paymentInfo").innerHTML=[
-["JazzCash",p.jazz],
-["EasyPaisa",p.easy],
-["Raast ID",p.raast],
-["Account Holder",p.holder]
-].filter(x=>x[1]).map(x=>
-`<p><b>${x[0]}:</b> ${esc(x[1])}</p>`
-).join("")||"Payment details coming soon.";
-}catch(e){
-$("paymentInfo").textContent="Payment settings unavailable.";
-}
+ try{
+  const s=await getDoc(doc(db,"settings","payments"));
+  const p=s.exists()?s.data():{};
+  $("paymentInfo").innerHTML=[
+   ["JazzCash",p.jazz],["EasyPaisa",p.easy],
+   ["Raast ID",p.raast],["Account Holder",p.holder]
+  ].filter(x=>x[1]).map(x=>
+   `<p>${x[0]}: ${esc(x[1])}</p>`
+  ).join("")||"Payment details will appear here";
+ }catch(e){
+  $("paymentInfo").textContent="Payment settings unavailable";
+ }
 }
 
 loadProducts();
 loadPayments();
+
 </script>
 </body>
 </html>

@@ -1,888 +1,158 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050b10">
-<title>FF BLACK MARKET</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07110f">
+<title>FF BLACK MARKET PRO</title>
 <style>
-:root{
---bg:#050b10;
---panel:#0b1720;
---green:#39ff9c;
---gold:#ffc857;
---text:#edf7f2;
---muted:#91a49d;
---red:#ff6262;
---border:#20352e;
-}
-*{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif
-}
-header{
-padding:16px;background:#08131b;
-border-bottom:1px solid var(--border);
-display:flex;justify-content:space-between;
-align-items:center;gap:10px
-}
-.logo{font-size:20px;font-weight:bold;color:var(--gold)}
-button{
-border:0;border-radius:8px;padding:11px 15px;
-background:var(--green);color:#04130b;
-font-weight:bold;cursor:pointer
-}
-button.secondary{background:#263a34;color:white}
-button.danger{background:var(--red);color:#210505}
-button.gold{background:var(--gold);color:#211600}
+:root{--bg:#07110f;--panel:#10201d;--panel2:#0b1916;--green:#42f5a1;--gold:#ffd166;--muted:#9ab4aa;--line:#25483c;--red:#ff6577}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#153b30 0,#07110f 48%);color:#effff7;font:15px system-ui,Arial}
+header{position:sticky;top:0;z-index:5;background:#07110fee;border-bottom:1px solid var(--line);padding:13px 4%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-weight:1000;letter-spacing:1px}.brand span{color:var(--green)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px}
+button{border:0;border-radius:10px;padding:11px 15px;font-weight:850;cursor:pointer;background:var(--green);color:#06130d}
+button.gold{background:var(--gold);color:#201600}button.dark{background:#20352e;color:#effff7;border:1px solid var(--line)}button.red{background:#58212b;color:#ffe2e5}
 button:disabled{opacity:.5;cursor:not-allowed}
-.container{max-width:1050px;margin:auto;padding:15px}
-.panel{
-background:var(--panel);border:1px solid var(--border);
-border-radius:12px;padding:16px;margin:14px 0
-}
-h2{color:var(--green);font-size:19px}
-input,textarea,select{
-width:100%;padding:12px;margin:7px 0 12px;
-border-radius:8px;border:1px solid #30483e;
-background:#071018;color:white;font-size:15px
-}
-textarea{min-height:75px}
-label{color:var(--muted);font-size:13px}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:14px
-}
-.product{
-background:#0d1c24;border:1px solid var(--border);
-border-radius:12px;overflow:hidden
-}
-.product img{
-width:100%;height:170px;object-fit:cover;background:#111
-}
-.product-info{padding:13px}
-.price{color:var(--gold);font-weight:bold;font-size:19px}
-.small{font-size:13px;color:var(--muted)}
-.status{
-display:inline-block;padding:6px 10px;
-border-radius:20px;background:#263a34;
-color:var(--green);font-size:12px;font-weight:bold
-}
-.hidden{display:none!important}
-hr{border:0;border-top:1px solid var(--border);margin:17px 0}
-#message{
-padding:12px;border-radius:8px;margin:10px 0;
-display:none;overflow-wrap:anywhere
-}
-.order{
-border:1px solid var(--border);
-padding:13px;border-radius:10px;margin:10px 0;
-overflow-wrap:anywhere
-}
-.preview{
-width:100%;max-height:220px;object-fit:contain;
-border:1px solid var(--border);border-radius:10px;
-margin:8px 0;background:#071018
-}
-footer{text-align:center;padding:25px;color:var(--muted)}
-@media(max-width:500px){
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.product img{height:115px}
-}
+.wrap{width:min(1100px,94%);margin:22px auto}.hero,.panel,.stat,.product,.order{background:linear-gradient(145deg,#132922,#0b1715);border:1px solid var(--line);border-radius:17px;box-shadow:0 12px 35px #0005}
+.hero{padding:25px;display:flex;justify-content:space-between;align-items:center;gap:20px}.eyebrow{color:var(--green);font-weight:900;letter-spacing:3px;font-size:11px}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.02;margin:9px 0}.hero h1 span{color:var(--green)}.muted,.small{color:var(--muted)}.small{font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.stat{padding:14px}.stat strong{display:block;color:var(--green);font-size:23px}.stat small{color:var(--muted)}
+.panel{padding:17px;margin:15px 0}.panel h2{color:var(--green);font-size:19px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.product{overflow:hidden}.product img{width:100%;height:165px;object-fit:cover;background:#07110f}.productInfo{padding:13px}.price{color:var(--gold);font-size:20px;font-weight:950}
+input,textarea,select{width:100%;padding:12px;margin:6px 0 13px;border:1px solid #315548;border-radius:9px;background:#071512;color:#effff7;font:inherit}textarea{min-height:80px;resize:vertical}label{font-size:12px;color:#b6e9d0;font-weight:850;letter-spacing:.5px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.badge{display:inline-block;border-radius:30px;padding:5px 10px;background:#254638;color:var(--green);font-size:11px;font-weight:900}.pending{color:var(--gold)}.approved{color:var(--green)}.rejected{color:#ff8491}
+.order{padding:13px;margin:10px 0;overflow-wrap:anywhere}.hidden{display:none!important}.notice{background:#302916;border:1px solid #66552c;color:#ffe8a8;padding:12px;border-radius:10px}.error{background:#401b22;color:#ffdce0;padding:12px;border-radius:10px;margin:10px 0;white-space:pre-wrap}.success{background:#123b2b;color:#bfffdc;padding:12px;border-radius:10px;margin:10px 0}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#20352e;color:white;border:1px solid var(--line)}.tabs button.active{background:var(--green);color:#06130d}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:12px}.modal{position:fixed;inset:0;z-index:20;background:#000c;display:grid;place-items:center;padding:14px}.modalBox{width:min(550px,100%);max-height:92vh;overflow:auto;background:#0c1b17;border:1px solid var(--green);border-radius:17px;padding:18px}
+#toast{position:fixed;bottom:15px;left:4%;right:4%;z-index:30;display:none;padding:13px;border-radius:10px;background:#18392b;color:white}
+@media(max-width:620px){.hero{padding:18px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product img{height:115px}.productInfo{padding:9px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="logo">🔥 FF BLACK MARKET</div>
-<button class="gold" id="adminOpen">ADMIN LOGIN</button>
+ <div class="brand">🔥 FF <span>BLACK MARKET</span><small>PREMIUM FREE FIRE STORE</small></div>
+ <button class="gold" id="adminOpen">ADMIN LOGIN</button>
 </header>
-
-<div class="container">
-
-<div id="message"></div>
-
-<section class="panel">
-<h2>🔥 FREE FIRE ACCOUNT STORE</h2>
-<p class="small">Available accounts and listings.</p>
-<div id="products" class="grid">Connecting...</div>
-</section>
-
-<section class="panel">
-<h2>💳 PAYMENT DETAILS</h2>
-<div id="paymentInfo">Loading...</div>
-</section>
-
-<section class="panel">
-<h2>🛒 PLACE YOUR ORDER</h2>
-
-<label>Select Listing</label>
-<select id="orderProduct"></select>
-
-<label>Contact Number</label>
-<input id="customerPhone" placeholder="03XXXXXXXXX">
-
-<label>Payment Transaction ID</label>
-<input id="transactionId" placeholder="Enter transaction ID">
-
-<p class="small">Never enter your game password or OTP.</p>
-
-<button id="submitOrder">SUBMIT ORDER</button>
-<div id="orderResult"></div>
-</section>
-
-<section class="panel">
-<h2>🔎 CHECK YOUR ORDER</h2>
-<input id="checkOrderId" placeholder="Enter Order ID">
-<button id="checkOrderBtn">CHECK STATUS</button>
-<div id="checkResult"></div>
-</section>
-
-<section class="panel">
-<h2>🤖 WEBSITE HELP</h2>
-<input id="helpInput" placeholder="Describe your problem">
-<button id="helpBtn">GET HELP</button>
-<p id="helpAnswer" class="small"></p>
-</section>
-
-<!-- ADMIN PANEL -->
-<section class="panel hidden" id="adminPanel">
-
-<h2>⚙️ ADMIN DASHBOARD</h2>
-<p id="adminWelcome" class="small"></p>
-
-<button class="danger" id="logoutBtn">LOGOUT</button>
-
-<hr>
-
-<h2>➕ ADD NEW LISTING</h2>
-
-<label>Account Title</label>
-<input id="pName" placeholder="Account name">
-
-<label>Free Fire UID</label>
-<input id="pUid" placeholder="Game UID">
-
-<label>Price (PKR)</label>
-<input id="pPrice" type="number" min="1" placeholder="Price">
-
-<label>Login Type</label>
-<select id="pType">
-<option>Google / Gmail</option>
-<option>Facebook</option>
-<option>Apple</option>
-<option>VK</option>
-<option>Other</option>
-</select>
-
-<label>SELECT IMAGE FROM MOBILE GALLERY</label>
-<input id="pImage" type="file" accept="image/*">
-
-<img id="imagePreview" class="preview hidden" alt="Image preview">
-
-<label>Description</label>
-<textarea id="pDescription" placeholder="Account details"></textarea>
-
-<button id="addProductBtn">ADD LISTING</button>
-
-<hr>
-
-<h2>💳 PAYMENT SETTINGS</h2>
-
-<label>JazzCash</label>
-<input id="payJazz" placeholder="JazzCash number">
-
-<label>EasyPaisa</label>
-<input id="payEasy" placeholder="EasyPaisa number">
-
-<label>Raast ID</label>
-<input id="payRaast" placeholder="Raast ID">
-
-<label>Account Holder</label>
-<input id="payHolder" placeholder="Account holder">
-
-<button id="savePaymentBtn">SAVE PAYMENT DETAILS</button>
-
-<hr>
-
-<h2>📦 CUSTOMER ORDERS</h2>
-<div id="adminOrders">Loading orders...</div>
-
-<hr>
-
-<h2>🛍️ MANAGE LISTINGS</h2>
-<div id="adminProducts"></div>
-
-</section>
+<div class="wrap">
+ <section class="hero"><div><div class="eyebrow">✦ PREMIUM ACCOUNT MARKETPLACE</div><h1>LEVEL UP<br><span>YOUR GAME.</span></h1><p class="muted">Browse listings, pay through Raast and track your order.</p><button onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">EXPLORE STORE</button></div><div style="font-size:76px">🎮</div></section>
+ <div class="stats"><div class="stat"><strong id="count">0</strong><small>AVAILABLE IDS</small></div><div class="stat"><strong>24/7</strong><small>ORDER ACCESS</small></div><div class="stat"><strong>LIVE</strong><small>ORDER TRACKING</small></div></div>
+ <section class="panel" id="listings"><h2>✨ Available Free Fire IDs</h2><div id="products" class="grid">Connecting...</div></section>
+ <section class="panel"><h2>💳 Official Payment Details</h2><div id="paymentInfo" class="muted">Loading Raast details...</div></section>
+ <section class="panel"><h2>📦 Place Your Order</h2><label>SELECT ACCOUNT</label><select id="orderProduct"></select><label>CONTACT NUMBER</label><input id="phone" placeholder="03XXXXXXXXX"><label>PAYMENT TRANSACTION ID</label><input id="transaction" placeholder="Enter Raast transaction ID"><p class="small">Never share your game password, email password or OTP.</p><button id="placeOrder">SUBMIT ORDER</button><div id="placeResult"></div></section>
+ <section class="panel"><h2>🔎 Track Your Order</h2><label>ORDER ID</label><input id="trackId" placeholder="Paste your Order ID"><button id="trackBtn">CHECK STATUS</button><div id="trackResult"></div></section>
+ <section class="panel"><h2>💬 Store Help</h2><input id="helpQ" placeholder="Ask about payment or order status"><button id="helpBtn">GET HELP</button><p id="helpAnswer" class="small"></p></section>
+ <section class="panel hidden" id="adminPanel"><div class="row between"><h2>⚙️ Admin Control Center</h2><button class="red" id="logout">LOG OUT</button></div><div class="tabs"><button class="active" data-tab="tabProducts">LISTINGS</button><button data-tab="tabOrders">ORDERS</button><button data-tab="tabPayment">RAAST SETTINGS</button></div>
+ <div id="tabProducts">
+  <h2>➕ Add New Listing</h2>
+  <label>ACCOUNT TITLE</label><input id="pName" placeholder="Account title">
+  <label>FREE FIRE UID</label><input id="pUid" placeholder="Game UID">
+  <label>PRICE (PKR)</label><input id="pPrice" type="number" min="1" placeholder="Price">
+  <label>SELECT IMAGE FROM ADMIN GALLERY</label><input id="pImage" type="file" accept="image/*">
+  <p class="small">Image is compressed and saved in Firestore. No Firebase Storage or public image URL.</p>
+  <label>PUBLIC DESCRIPTION</label><textarea id="pPublic" placeholder="Visible to every customer"></textarea>
+  <label>PRIVATE DELIVERY DESCRIPTION</label><textarea id="pPrivate" placeholder="Only revealed to this order's customer after approval"></textarea>
+  <button id="addListing">UPLOAD LISTING</button><div id="adminProductMsg"></div><hr><h2>Manage Listings</h2><div id="adminProducts">Loading...</div>
+ </div>
+ <div id="tabOrders" class="hidden"><h2>📦 Customer Orders</h2><div id="adminOrders">Loading...</div></div>
+ <div id="tabPayment" class="hidden"><h2>🏦 Raast Payment Settings</h2><label>RAAST ID</label><input id="raastId" placeholder="Enter Raast ID"><label>ACCOUNT HOLDER NAME</label><input id="raastHolder" placeholder="Account holder"><button id="savePayment">SAVE PAYMENT DETAILS</button></div>
+ </section>
 </div>
-
-<footer>FF BLACK MARKET © 2026</footer>
-
+<footer>FF BLACK MARKET © 2026 · Secure manual payment review</footer>
+<div id="loginModal" class="modal hidden"><div class="modalBox"><div class="row between"><h2>ADMIN LOGIN</h2><button class="dark" id="closeLogin">CLOSE</button></div><label>ADMIN EMAIL</label><input id="adminEmail" type="email"><label>ADMIN PASSWORD</label><input id="adminPassword" type="password"><button id="loginBtn">LOGIN</button><div id="loginError" class="small"></div></div></div>
+<div id="toast"></div>
 <script type="module">
-
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
-getAuth,
-onAuthStateChanged,
-signInWithEmailAndPassword,
-signOut,
-signInAnonymously
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
-getFirestore,
-collection,
-doc,
-addDoc,
-getDoc,
-getDocs,
-setDoc,
-deleteDoc,
-onSnapshot,
-serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-/* FIREBASE */
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInAnonymously,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,addDoc,getDoc,getDocs,setDoc,deleteDoc,onSnapshot,serverTimestamp,updateDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyBBI43-aATd3GH6nB1ztgm2y_HQIdsLhYs",
-authDomain:"free-fire-id-store-61f7f.firebaseapp.com",
-projectId:"free-fire-id-store-61f7f",
-storageBucket:"free-fire-id-store-61f7f.firebasestorage.app",
-messagingSenderId:"797677192050",
-appId:"1:797677192050:web:0586f231c24557be0713eb",
-measurementId:"G-M6ZRECGBNG"
+ apiKey:"AIzaSyBBI43-aATd3GH6nB1ztgm2y_HQIdsLhYs",
+ authDomain:"free-fire-id-store-61f7f.firebaseapp.com",
+ projectId:"free-fire-id-store-61f7f",
+ storageBucket:"free-fire-id-store-61f7f.firebasestorage.app",
+ messagingSenderId:"797677192050",
+ appId:"1:797677192050:web:0586f231c24557be0713eb",
+ measurementId:"G-M6ZRECGBNG"
 };
-
 const ADMIN_UID="OMgD3ngsE1TZjZSOLtC2YVz0iRr1";
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-
-let currentUser=null;
-let isAdmin=false;
-let listings=[];
-let payment={};
-let authReady=false;
-
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let currentUser=null,isAdmin=false,listings=[],unsubs=[];
 const $=id=>document.getElementById(id);
-
-function safe(v){
-return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-}[c]));
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3500)}
+function err(el,e){$(el).innerHTML='<div class="error">'+esc(e?.message||e)+'</div>'}
+function admin(){return !!currentUser&&currentUser.uid===ADMIN_UID}
+function setAdminUI(){if(admin()){$("adminPanel").classList.remove("hidden");loadAdmin()}else $("adminPanel").classList.add("hidden")}
+onAuthStateChanged(auth,async u=>{currentUser=u;isAdmin=admin();setAdminUI();if(!u){try{await signInAnonymously(auth)}catch(e){toast("Firebase Auth error: "+e.message)}}});
+function listenPublic(){
+ onSnapshot(collection(db,"listings"),s=>{listings=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.active!==false);renderListings()},e=>err("products",e));
+ onSnapshot(doc(db,"settings","raast"),s=>{const p=s.exists()?s.data():{};$("paymentInfo").innerHTML='<p><b>Raast ID:</b> '+esc(p.id||"Not configured")+'</p><p><b>Account Holder:</b> '+esc(p.holder||"Not configured")+'</p>'},e=>err("paymentInfo",e));
 }
-
-function notice(msg){
-$("message").textContent=msg;
-$("message").style.display="block";
-window.scrollTo({top:0,behavior:"smooth"});
+function renderListings(){
+ $("count").textContent=listings.length;$("products").innerHTML="";$("orderProduct").innerHTML="";
+ if(!listings.length){$("products").textContent="No accounts available right now."; $("orderProduct").innerHTML='<option value="">No listings available</option>';return}
+ listings.forEach(p=>{
+  const op=document.createElement("option");op.value=p.id;op.textContent=(p.name||"Account")+" — Rs "+p.price;$("orderProduct").append(op);
+  const card=document.createElement("article");card.className="product";
+  const img=document.createElement("img");img.alt="Account image";img.src=p.imageData||"";img.onerror=()=>img.style.display="none";
+  const info=document.createElement("div");info.className="productInfo";
+  info.innerHTML='<h3>'+esc(p.name)+'</h3><p class="small">UID: '+esc(p.uid)+'</p><p class="small">'+esc(p.publicDescription)+'</p><div class="row between"><span class="price">Rs '+esc(p.price)+'</span><span class="badge">AVAILABLE</span></div>';
+  card.append(img,info);$("products").append(card);
+ });
 }
-
-function setBusy(button,busy,text){
-button.disabled=busy;
-button.textContent=busy?"PLEASE WAIT...":text;
+listenPublic();
+async function compressImage(file){
+ if(!file||!file.type.startsWith("image/"))throw Error("Select an image from your gallery.");
+ const bmp=await createImageBitmap(file),canvas=document.createElement("canvas");
+ const scale=Math.min(1,850/Math.max(bmp.width,bmp.height));canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(bmp.height*scale);
+ canvas.getContext("2d").drawImage(bmp,0,0,canvas.width,canvas.height);bmp.close();
+ let q=.72,blob=await new Promise(r=>canvas.toBlob(r,"image/jpeg",q));
+ while(blob&&blob.size>500000&&q>.25){q-=.07;blob=await new Promise(r=>canvas.toBlob(r,"image/jpeg",q))}
+ if(!blob||blob.size>500000)throw Error("Image too large. Choose a smaller/cropped image (max 500 KB).");
+ return await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=reject;fr.readAsDataURL(blob)});
 }
-
-/* AUTHENTICATION */
-
-onAuthStateChanged(auth,async user=>{
-currentUser=user;
-isAdmin=!!user&&user.uid===ADMIN_UID;
-authReady=!!user;
-
-if(!user){
-try{
-await signInAnonymously(auth);
-}catch(e){
-notice("Authentication error: "+e.message);
+$("adminOpen").onclick=()=>{$("loginModal").classList.remove("hidden");$("loginError").textContent=""};
+$("closeLogin").onclick=()=>$("loginModal").classList.add("hidden");
+$("loginBtn").onclick=async()=>{try{const r=await signInWithEmailAndPassword(auth,$("adminEmail").value.trim(),$("adminPassword").value);if(r.user.uid!==ADMIN_UID){await signOut(auth);throw Error("This account is not the configured admin UID.")}$("loginModal").classList.add("hidden");toast("Admin login successful")}catch(e){$("loginError").textContent=e.message}};
+$("logout").onclick=async()=>{await signOut(auth);$("adminPanel").classList.add("hidden");toast("Logged out")};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["tabProducts","tabOrders","tabPayment"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab))});
+function loadAdmin(){
+ if(!admin())return;
+ onSnapshot(collection(db,"listings"),s=>{const all=s.docs.map(d=>({id:d.id,...d.data()}));$("adminProducts").innerHTML=all.map(p=>'<div class="order"><b>'+esc(p.name)+'</b> · Rs '+esc(p.price)+' <button class="red" data-delete="'+esc(p.id)+'">DELETE</button></div>').join("")||"No listings.";},e=>err("adminProducts",e));
+ onSnapshot(collection(db,"orders"),s=>{const all=s.docs.map(d=>({id:d.id,...d.data()}));$("adminOrders").innerHTML=all.map(o=>'<div class="order"><b>'+esc(o.productName)+'</b><p>Order: '+esc(o.id)+'</p><p>Customer: '+esc(o.phone)+'</p><p>Transaction: '+esc(o.transaction)+'</p><p>Status: <b>'+esc(o.status)+'</b></p><button data-approve="'+esc(o.id)+'">APPROVE & REVEAL PRIVATE NOTE</button> <button class="red" data-reject="'+esc(o.id)+'">REJECT</button></div>').join("")||"No orders yet."},e=>err("adminOrders",e));
+ getDoc(doc(db,"settings","raast")).then(s=>{const p=s.exists()?s.data():{};$("raastId").value=p.id||"";$("raastHolder").value=p.holder||""}).catch(e=>toast(e.message));
 }
-return;
-}
-
-if(isAdmin){
-$("adminWelcome").textContent="Administrator authenticated.";
-$("adminPanel").classList.remove("hidden");
-loadAdminData();
-}else{
-$("adminPanel").classList.add("hidden");
-}
-});
-
-/* ADMIN LOGIN */
-
-$("adminOpen").addEventListener("click",async()=>{
-if(isAdmin){
-$("adminPanel").classList.remove("hidden");
-$("adminPanel").scrollIntoView({behavior:"smooth"});
-return;
-}
-
-const email=prompt("Enter Admin Email:");
-if(!email)return;
-
-const password=prompt("Enter Admin Password:");
-if(!password)return;
-
-try{
-await signInWithEmailAndPassword(auth,email,password);
-notice("Login request successful. Checking admin access...");
-}catch(e){
-notice("Login failed: "+e.message);
-}
-});
-
-$("logoutBtn").addEventListener("click",async()=>{
-try{
-await signOut(auth);
-isAdmin=false;
-notice("Logged out.");
-}catch(e){
-notice(e.message);
-}
-});
-
-/* GALLERY IMAGE COMPRESSION */
-
-async function compressGalleryImage(file){
-
-if(!file||!file.type.startsWith("image/")){
-throw Error("Select an image from your mobile gallery.");
-}
-
-const bitmap=await createImageBitmap(file);
-
-const maxDimension=900;
-const scale=Math.min(
-1,maxDimension/Math.max(bitmap.width,bitmap.height)
-);
-
-const canvas=document.createElement("canvas");
-canvas.width=Math.round(bitmap.width*scale);
-canvas.height=Math.round(bitmap.height*scale);
-
-const ctx=canvas.getContext("2d");
-
-ctx.drawImage(
-bitmap,0,0,canvas.width,canvas.height
-);
-
-bitmap.close();
-
-let quality=.65;
-let blob;
-
-do{
-blob=await new Promise(resolve=>{
-canvas.toBlob(resolve,"image/jpeg",quality);
-});
-quality-=.07;
-}while(blob&&blob.size>450000&&quality>.30);
-
-if(!blob||blob.size>450000){
-throw Error("Image too large. Select a smaller image.");
-}
-
-return new Promise((resolve,reject)=>{
-const reader=new FileReader();
-
-reader.onload=()=>resolve(reader.result);
-reader.onerror=()=>reject(Error("Image reading failed."));
-
-reader.readAsDataURL(blob);
-});
-}
-
-/* GALLERY PREVIEW */
-
-$("pImage").addEventListener("change",async()=>{
-const file=$("pImage").files[0];
-
-if(!file)return;
-
-try{
-const image=await compressGalleryImage(file);
-$("imagePreview").src=image;
-$("imagePreview").classList.remove("hidden");
-}catch(e){
-$("imagePreview").classList.add("hidden");
-notice(e.message);
-}
-});
-
-/* PUBLIC LISTINGS - EVERY CUSTOMER */
-
-function loadListings(){
-
-onSnapshot(
-collection(db,"listings"),
-
-snap=>{
-
-listings=snap.docs.map(d=>({
-id:d.id,...d.data()
-}));
-
-renderProducts();
-renderAdminProducts();
-
-},
-
-e=>{
-notice("Listings error: "+e.message);
-$("products").textContent="Unable to load listings.";
-}
-);
-
-}
-
-function renderProducts(){
-
-$("products").innerHTML="";
-$("orderProduct").innerHTML="";
-
-const available=listings.filter(p=>p.status!=="deleted");
-
-if(!available.length){
-$("products").textContent="No listings available.";
-$("orderProduct").innerHTML=
-'<option value="">No listings available</option>';
-return;
-}
-
-available.forEach(p=>{
-
-const option=document.createElement("option");
-option.value=p.id;
-option.textContent=
-(p.name||"Account")+" - Rs "+(p.price||0);
-
-$("orderProduct").appendChild(option);
-
-const card=document.createElement("div");
-card.className="product";
-
-const img=document.createElement("img");
-
-img.alt="Account image";
-
-if(p.imageData){
-img.src=p.imageData;
-}else{
-img.style.display="none";
-}
-
-const info=document.createElement("div");
-info.className="product-info";
-
-info.innerHTML=`
-<h3>${safe(p.name)}</h3>
-<p class="small">UID: ${safe(p.uid)}</p>
-<p class="small">${safe(p.type)}</p>
-<p>${safe(p.description)}</p>
-<div class="price">Rs ${safe(p.price)}</div>
-`;
-
-card.append(img,info);
-$("products").appendChild(card);
-
-});
-
-}
-
-loadListings();
-
-/* PAYMENT DETAILS */
-
-function loadPayment(){
-
-onSnapshot(
-doc(db,"settings","payment"),
-
-snap=>{
-
-payment=snap.exists()?snap.data():{};
-
-$("paymentInfo").innerHTML=`
-<p>JazzCash: <b>${safe(payment.jazz||"Not set")}</b></p>
-<p>EasyPaisa: <b>${safe(payment.easy||"Not set")}</b></p>
-<p>Raast: <b>${safe(payment.raast||"Not set")}</b></p>
-<p>Account Holder: <b>${safe(payment.holder||"Not set")}</b></p>
-`;
-
-if(isAdmin){
-$("payJazz").value=payment.jazz||"";
-$("payEasy").value=payment.easy||"";
-$("payRaast").value=payment.raast||"";
-$("payHolder").value=payment.holder||"";
-}
-
-},
-
-e=>notice("Payment error: "+e.message)
-);
-
-}
-
-loadPayment();
-
-/* ADD LISTING */
-
-$("addProductBtn").addEventListener("click",async()=>{
-
-if(!isAdmin){
-notice("Admin access required.");
-return;
-}
-
-const btn=$("addProductBtn");
-setBusy(btn,true,"ADD LISTING");
-
-try{
-
-const name=$("pName").value.trim();
-const uid=$("pUid").value.trim();
-const price=Number($("pPrice").value);
-const file=$("pImage").files[0];
-const description=$("pDescription").value.trim();
-const type=$("pType").value;
-
-if(!name||!uid||!price||price<1||!file){
-throw Error("Complete all fields and select an image from gallery.");
-}
-
-/* IMAGE SAVED DIRECTLY IN FIRESTORE */
-
-const imageData=await compressGalleryImage(file);
-
-await addDoc(collection(db,"listings"),{
-
-name,
-uid,
-price,
-type,
-description,
-imageData,
-status:"available",
-createdAt:serverTimestamp()
-
-});
-
-$("pName").value="";
-$("pUid").value="";
-$("pPrice").value="";
-$("pImage").value="";
-$("pDescription").value="";
-$("imagePreview").src="";
-$("imagePreview").classList.add("hidden");
-
-notice("Listing and gallery image saved successfully!");
-
-}catch(e){
-notice("Add listing error: "+e.message);
-}finally{
-setBusy(btn,false,"ADD LISTING");
-}
-
-});
-
-/* ADMIN DATA */
-
-function loadAdminData(){
-
-if(!isAdmin)return;
-
-/* ORDERS */
-
-onSnapshot(
-collection(db,"orders"),
-
-snap=>{
-
-$("adminOrders").innerHTML="";
-
-if(snap.empty){
-$("adminOrders").textContent="No orders yet.";
-return;
-}
-
-snap.forEach(d=>{
-
-const o=d.data();
-
-const div=document.createElement("div");
-div.className="order";
-
-div.innerHTML=`
-<b>Order ID:</b> ${safe(d.id)}
-<p>Product: ${safe(o.productName)}</p>
-<p>Price: Rs ${safe(o.price)}</p>
-<p>Customer: ${safe(o.phone)}</p>
-<p>Transaction ID: ${safe(o.transaction)}</p>
-<p>Status: <span class="status">${safe(o.status)}</span></p>
-
-<label>PRIVATE ADMIN MESSAGE</label>
-<textarea id="note-${safe(d.id)}">${safe(o.adminNote||"")}</textarea>
-
-<button class="approve" data-id="${safe(d.id)}">APPROVE</button>
-<button class="reject danger" data-id="${safe(d.id)}">REJECT</button>
-`;
-
-$("adminOrders").appendChild(div);
-
-});
-
-},
-
-e=>notice("Orders error: "+e.message)
-
-);
-
-}
-
-/* ORDER APPROVAL */
-
-$("adminOrders").addEventListener("click",async e=>{
-
-if(!isAdmin)return;
-
-const id=e.target.dataset.id;
-if(!id)return;
-
-try{
-
-const status=e.target.classList.contains("approve")
-?"APPROVED":"REJECTED";
-
-const note=$("note-"+id).value.trim();
-
-const {setDoc}=await import(
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
-);
-
-await setDoc(doc(db,"orders",id),{
-status,
-adminNote:note,
-reviewedAt:serverTimestamp()
-},{merge:true});
-
-notice("Order "+status+" successfully.");
-
-}catch(err){
-notice("Update error: "+err.message);
-}
-
-});
-
-/* ADMIN PRODUCTS */
-
-function renderAdminProducts(){
-
-if(!isAdmin)return;
-
-$("adminProducts").innerHTML="";
-
-listings.forEach(p=>{
-
-const div=document.createElement("div");
-div.className="order";
-
-div.innerHTML=`
-<b>${safe(p.name)}</b>
-- Rs ${safe(p.price)}
-<button class="danger removeProduct" data-id="${safe(p.id)}">
-DELETE
-</button>
-`;
-
-$("adminProducts").appendChild(div);
-
-});
-
-}
-
-/* DELETE LISTING */
-
-$("adminProducts").addEventListener("click",async e=>{
-
-if(!isAdmin)return;
-
-const id=e.target.dataset.id;
-if(!id)return;
-
-if(!confirm("Delete this listing?"))return;
-
-try{
-
-await deleteDoc(doc(db,"listings",id));
-notice("Listing deleted successfully.");
-
-}catch(err){
-notice("Delete failed: "+err.message);
-}
-
-});
-
-/* SAVE PAYMENT */
-
-$("savePaymentBtn").addEventListener("click",async()=>{
-
-if(!isAdmin)return;
-
-try{
-
-await setDoc(doc(db,"settings","payment"),{
-
-jazz:$("payJazz").value.trim(),
-easy:$("payEasy").value.trim(),
-raast:$("payRaast").value.trim(),
-holder:$("payHolder").value.trim()
-
-});
-
-notice("Payment details saved successfully.");
-
-}catch(e){
-notice("Payment save failed: "+e.message);
-}
-
-});
-
-/* CUSTOMER ORDER */
-
-$("submitOrder").addEventListener("click",async()=>{
-
-if(!currentUser||isAdmin){
-notice("Customer session not ready.");
-return;
-}
-
-const btn=$("submitOrder");
-setBusy(btn,true,"SUBMIT ORDER");
-
-try{
-
-const product=listings.find(
-p=>p.id===$("orderProduct").value
-);
-
-const phone=$("customerPhone").value.trim();
-const transaction=$("transactionId").value.trim();
-
-if(!product||!phone||!transaction){
-throw Error("Complete all order fields.");
-}
-
-const ref=await addDoc(collection(db,"orders"),{
-
-customerUid:currentUser.uid,
-productId:product.id,
-productName:product.name,
-price:Number(product.price),
-phone,
-transaction,
-status:"PENDING",
-adminNote:"",
-createdAt:serverTimestamp()
-
-});
-
-$("orderResult").innerHTML=`
-<div class="order">
-<h3>ORDER SUBMITTED</h3>
-<p>Your Order ID:</p>
-<b>${safe(ref.id)}</b>
-<p class="small">Save this ID to check your order.</p>
-</div>
-`;
-
-$("customerPhone").value="";
-$("transactionId").value="";
-
-notice("Order submitted successfully.");
-
-}catch(e){
-notice("Order error: "+e.message);
-}finally{
-setBusy(btn,false,"SUBMIT ORDER");
-}
-
-});
-
-/* CHECK ORDER */
-
-$("checkOrderBtn").addEventListener("click",async()=>{
-
-const id=$("checkOrderId").value.trim();
-
-if(!id){
-notice("Enter your Order ID.");
-return;
-}
-
-try{
-
-const snap=await getDoc(doc(db,"orders",id));
-
-if(!snap.exists()){
-$("checkResult").textContent="Order not found.";
-return;
-}
-
-const o=snap.data();
-
-if(!isAdmin&&o.customerUid!==currentUser?.uid){
-$("checkResult").textContent=
-"This order belongs to another customer session.";
-return;
-}
-
-$("checkResult").innerHTML=`
-<div class="order">
-<p>Order ID: <b>${safe(id)}</b></p>
-<p>Product: ${safe(o.productName)}</p>
-<p>Status: <span class="status">${safe(o.status)}</span></p>
-<p>Admin Message: ${safe(o.adminNote||"No message yet")}</p>
-</div>
-`;
-
-}catch(e){
-notice("Order lookup error: "+e.message);
-}
-
-});
-
-/* HELP ASSISTANT */
-
-$("helpBtn").addEventListener("click",()=>{
-
-const q=$("helpInput").value.toLowerCase();
-
-let answer="Enter your Order ID in Check Your Order.";
-
-if(q.includes("payment")||q.includes("transaction")){
-answer="Check your transaction ID. Your payment remains pending until admin reviews it.";
-}else if(q.includes("approved")||q.includes("status")){
-answer="Use your Order ID to check the latest order status.";
-}else if(q.includes("image")||q.includes("photo")){
-answer="Admin uploads listing pictures directly from the mobile gallery.";
-}else if(q.includes("order")){
-answer="After submitting an order, save your Order ID.";
-}
-
-$("helpAnswer").textContent=answer;
-
-});
-
+$("addListing").onclick=async()=>{
+ try{if(!admin())throw Error("Admin access required.");const name=$("pName").value.trim(),uid=$("pUid").value.trim(),price=Number($("pPrice").value),file=$("pImage").files[0];
+ if(!name||!uid||!Number.isFinite(price)||price<=0||!file)throw Error("Enter title, UID, valid price and select a gallery image.");
+ const imageData=await compressImage(file);
+ const ref=await addDoc(collection(db,"listings"),{name,uid,price,imageData,publicDescription:$("pPublic").value.trim(),active:true,createdAt:serverTimestamp()});
+ await setDoc(doc(db,"listingPrivate",ref.id),{privateDescription:$("pPrivate").value.trim(),createdAt:serverTimestamp()});
+ ["pName","pUid","pPrice","pPublic","pPrivate","pImage"].forEach(id=>$(id).value="");$("adminProductMsg").innerHTML='<div class="success">Listing uploaded. All customers can now see it.</div>';
+ }catch(e){err("adminProductMsg",e)}
+};
+$("adminProducts").onclick=async e=>{const id=e.target.dataset.delete;if(!id||!admin())return;if(!confirm("Delete this listing?"))return;try{await deleteDoc(doc(db,"listings",id));await deleteDoc(doc(db,"listingPrivate",id));toast("Listing deleted")}catch(x){toast(x.message)}};
+$("savePayment").onclick=async()=>{try{if(!admin())throw Error("Admin only");const id=$("raastId").value.trim(),holder=$("raastHolder").value.trim();if(!id)throw Error("Enter Raast ID");await setDoc(doc(db,"settings","raast"),{id,holder,updatedAt:serverTimestamp()});toast("Raast details saved")}catch(e){toast(e.message)}};
+$("placeOrder").onclick=async()=>{
+ try{if(!currentUser||admin())throw Error("Customer session is not ready.");const p=listings.find(x=>x.id===$("orderProduct").value),phone=$("phone").value.trim(),transaction=$("transaction").value.trim();if(!p||!phone||!transaction)throw Error("Select account and enter contact and transaction ID.");
+ const ref=await addDoc(collection(db,"orders"),{ownerUid:currentUser.uid,listingId:p.id,productName:p.name,price:p.price,phone,transaction,status:"PENDING",createdAt:serverTimestamp()});
+ $("placeResult").innerHTML='<div class="success">Order submitted. Save this Order ID: <b>'+esc(ref.id)+'</b></div>';$("trackId").value=ref.id;$("phone").value="";$("transaction").value="";
+ }catch(e){err("placeResult",e)}
+};
+$("trackBtn").onclick=async()=>{
+ try{const id=$("trackId").value.trim();if(!id)throw Error("Enter Order ID");const s=await getDoc(doc(db,"orders",id));if(!s.exists())throw Error("Order not found.");const o=s.data();if(!admin()&&o.ownerUid!==currentUser?.uid)throw Error("This order belongs to another customer session.");
+ let privateHtml="";if(o.status==="APPROVED"){const d=await getDoc(doc(db,"deliveries",id));if(d.exists())privateHtml='<div class="success"><b>PRIVATE DELIVERY DETAILS</b><p>'+esc(d.data().privateDescription)+'</p></div>'}
+ $("trackResult").innerHTML='<div class="order"><b>'+esc(o.productName)+'</b><p>Order ID: '+esc(id)+'</p><p>Status: <b>'+esc(o.status)+'</b></p>'+privateHtml+'</div>';
+ }catch(e){err("trackResult",e)}
+};
+$("adminOrders").onclick=async e=>{
+ const approve=e.target.dataset.approve,reject=e.target.dataset.reject,id=approve||reject;if(!id||!admin())return;
+ try{if(reject){await updateDoc(doc(db,"orders",id),{status:"REJECTED",reviewedAt:serverTimestamp()});toast("Order rejected");return}
+ const s=await getDoc(doc(db,"orders",id));if(!s.exists())throw Error("Order missing");const o=s.data();const priv=await getDoc(doc(db,"listingPrivate",o.listingId));if(!priv.exists())throw Error("Private description missing.");
+ await setDoc(doc(db,"deliveries",id),{ownerUid:o.ownerUid,privateDescription:priv.data().privateDescription,createdAt:serverTimestamp()});
+ await updateDoc(doc(db,"orders",id),{status:"APPROVED",reviewedAt:serverTimestamp()});toast("Approved. Private details unlocked for this customer.");
+ }catch(x){toast("Approval failed: "+x.message)}
+};
+$("helpBtn").onclick=()=>{const q=$("helpQ").value.toLowerCase();let a="Enter your Order ID in Track Your Order. Contact the store admin if you need more help.";if(q.includes("raast")||q.includes("payment"))a="Pay using the displayed Raast ID, then submit your transaction ID. Admin manually reviews each order.";else if(q.includes("private")||q.includes("delivery"))a="Private delivery details appear only after the admin approves your order.";else if(q.includes("status"))a="Use your Order ID in Track Your Order to see the latest status."; $("helpAnswer").textContent=a};
 </script>
 </body>
 </html>
